@@ -64,7 +64,7 @@ def available_models():
 
 
 st.title("🍚 PlovLens")
-st.caption("Uzbek food recognition - a CNN trained from scratch on photos our team took.")
+st.caption("Uzbek food recognition - a CNN trained from scratch (no pretrained weights) on 10 Uzbek dishes.")
 
 models = available_models()
 if not models:

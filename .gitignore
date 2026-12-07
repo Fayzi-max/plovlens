@@ -18,3 +18,4 @@ models/*.pt
 # Local Claude Code settings
 .claude/
 data/raw_unused/
+models/archive_*/

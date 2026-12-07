@@ -1,8 +1,9 @@
 # PlovLens: Uzbek Food Recognition with AI
 
 Popular food-recognition datasets and apps cover global cuisine and handle Uzbek dishes poorly.
-PlovLens recognises Uzbek dishes from a photo. We trained a CNN **from scratch** on a dataset of
-photos **our team took and labelled**.
+PlovLens recognises 10 Uzbek dishes from a photo. We trained a CNN **from scratch** (no pretrained
+weights) on a dataset we assembled, checked and cleaned ourselves: hand-reviewed openly licensed web
+images plus a sample of the published Central Asian Food Dataset (CAFD).
 
 AI course team project, IUT, Fall 2026.
 
@@ -19,9 +20,10 @@ guesses. The app loads the saved model `models/best.pt` and does no training.
 ## Full pipeline
 
 ```bash
-# 1. put photos in data/raw/<dish>/   (see data/README.md for the naming rule)
+# 1. get images into data/raw/<dish>/   (see data/README.md for the naming rule)
+python tools/fetch_cafd.py --part 1     # CAFD sample, first half (data v1)
 python src/clean.py                    # remove corrupted, tiny, blurry and duplicate photos, then resize
-python src/split.py --version v1       # train/val/test split BY PLATE (fixes the test set)
+python src/split.py --version v1 --web-test   # split BY PLATE (fixes the test set)
 
 # 2. experiments (each run adds a row to results/experiments.csv)
 python src/baseline.py --data-version v1
@@ -30,7 +32,8 @@ python src/train.py --model simple          --data-version v1 --note "Model A + 
 python src/train.py --model deep   --no-aug --data-version v1 --note "Model B, no augmentation"
 python src/train.py --model deep            --data-version v1 --note "Model B + augmentation"
 
-# 3. after collecting more photos
+# 3. more data
+python tools/fetch_cafd.py --part 2     # second half (data v2)
 python src/clean.py
 python src/split.py --version v2       # test set stays the same, new plates go to train/val
 python src/train.py --model deep --data-version v2 --note "Model B + more collected data"
@@ -66,14 +69,23 @@ app/app.py              Streamlit web app (loads the saved model)
 
 ## Method
 
-- **Data (current v1):** 6 dishes (plov, samsa, lagman, manti, shashlik, non) and 226 openly licensed
-  (Creative Commons / public domain) images from Openverse and Wikimedia Commons, collected with
-  `tools/fetch_web_images.py`. A text filter (`tools/filter_candidates.py`) and a manual check of
-  every image on contact sheets (`tools/contact_sheet.py`) removed wrong results such as ploughs,
-  bands named "Samsa", praying mantises and Turkish-style manti. About 75% of the downloads were
-  removed; see `data/removed_by_review.csv`. Author, licence and source page of every image are in
-  `data/web_sources.csv`. Photos taken by the team are added as data v2.
-- **Plates:** for team photos, file names record the plate,
+- **Dishes:** plov, samsa, lagman, manti, shashlik, non, norin, shurpa, chuchvara, achichuk.
+- **Data sources:**
+  1. ~300 openly licensed (Creative Commons / public domain) web images from Openverse and
+     Wikimedia Commons, collected with `tools/fetch_web_images.py`. A text filter
+     (`tools/filter_candidates.py`) and a manual check of every image on contact sheets
+     (`tools/contact_sheet.py`) removed wrong results such as ploughs, a band named "Samsas Traum",
+     praying mantises and Turkish-style manti. About 75% of the downloads were removed
+     (`data/removed_by_review.csv`). Author, licence and source page: `data/web_sources.csv`.
+  2. 250 images per dish sampled from the **Central Asian Food Dataset** (Karabay et al., 2023,
+     CC BY-NC 4.0) with `tools/fetch_cafd.py`. CAFD sub-classes are merged into our dishes
+     (e.g. three lagman types -> lagman; tushpara -> chuchvara; naryn -> norin; shorpa -> shurpa;
+     taba-nan + kattama-nan -> non). CAFD's own split is ignored; we split with our own code.
+     The file list is in `data/cafd_sources.csv`.
+- **Data versions:** v1 = web images + the first 125 CAFD images per dish (this run fixed the test
+  set). v2 adds the other 125 CAFD images per dish to train/val only, so "more data" is measured on
+  the same test set.
+- **Plates:** file names record the "plate" (for web images: the photographer),
   so all photos of one plate land in the same split. Without this, near-identical photos of
   one plate could appear in both train and test and inflate accuracy.
 - **Cleaning:** corrupted files, images under 100 px, blurry images (low variance of the
@@ -86,8 +98,8 @@ app/app.py              Streamlit web app (loads the saved model)
   blocks with batch norm and dropout. Both start from random weights (no pretrained model).
 - **Training:** Adam, cosine learning-rate schedule, cross-entropy. The epoch with the best
   validation macro F1 is kept, with early stopping.
-- **Evaluation:** accuracy, macro F1 and the confusion matrix on one fixed test set made of
-  our own photos only.
+- **Evaluation:** accuracy, macro F1 and the confusion matrix on one fixed test set
+  (15% of v1, never used for training or model selection).
 
 ## Results
 
@@ -97,12 +109,12 @@ _Paste the output of `python src/results_table.py` here._
 
 | Built by the team | Reused (disclosed) |
 |---|---|
-| Dataset (photos + labels) | PyTorch / torchvision (layers, optimizer, image transforms) |
+| Dataset assembly, manual review and labels mapping | PyTorch / torchvision (layers, optimizer, image transforms) |
 | Cleaning pipeline (blur check, dHash duplicate detection, resizing) | Pillow, NumPy, Matplotlib |
 | Plate-level split with a fixed test set | Streamlit (web UI framework) |
-| CNN architectures and training loop | 226 CC-licensed web images (Openverse, Wikimedia Commons): see `data/web_sources.csv` |
-| Metrics (accuracy, F1, confusion matrix) | _List AI assistants or other tools used_ |
-| Web app | |
+| CNN architectures and training loop | CC-licensed web images (Openverse, Wikimedia Commons): see `data/web_sources.csv` |
+| Metrics (accuracy, F1, confusion matrix) | Central Asian Food Dataset sample (Karabay et al., 2023, CC BY-NC 4.0): `data/cafd_sources.csv` |
+| Web app | AI coding assistant (Claude) helped write code and docs; the team reviewed and ran everything |
 
 ## Team
 

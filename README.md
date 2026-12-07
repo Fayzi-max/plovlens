@@ -73,7 +73,7 @@ app/app.py              Streamlit web app (loads the saved model)
   bands named "Samsa", praying mantises and Turkish-style manti. About 75% of the downloads were
   removed; see `data/removed_by_review.csv`. Author, licence and source page of every image are in
   `data/web_sources.csv`. Photos taken by the team are added as data v2.
-- **Plates:** for team photos, File names record the plate,
+- **Plates:** for team photos, file names record the plate,
   so all photos of one plate land in the same split. Without this, near-identical photos of
   one plate could appear in both train and test and inflate accuracy.
 - **Cleaning:** corrupted files, images under 100 px, blurry images (low variance of the

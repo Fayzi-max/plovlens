@@ -30,7 +30,17 @@ DISH_INFO = {
     "shurpa": "Hearty soup of meat, potatoes, carrots and chickpeas.",
     "non": "Round tandoor flatbread, served with every meal.",
     "achichuk": "Fresh salad of tomatoes, onions and hot pepper.",
+    "norin": "Thin hand-cut noodles mixed with finely sliced boiled horse meat or beef, served cold.",
+    "kazan_kabob": "Meat and potatoes fried together in a kazan (cauldron) until golden.",
+    "sumalak": "Sweet, slow-cooked paste of sprouted wheat, made for the Navruz spring festival.",
+    "halva": "Dense sweet made from sugar, flour or sesame, sold at every bazaar.",
+    "chak_chak": "Fried dough pieces bound together with honey - a festive sweet.",
+    "mastava": "Rice soup with meat and vegetables, often served with sour cream.",
 }
+
+def pretty(name: str) -> str:
+    return name.replace("_", " ").title()
+
 
 st.set_page_config(page_title="PlovLens", page_icon="🍚", layout="centered")
 
@@ -67,7 +77,7 @@ with st.sidebar:
     st.write(f"Architecture: **{ckpt['model']}** CNN")
     st.write(f"Validation macro F1: **{ckpt.get('val_macro_f1', 0):.2f}**")
     st.write("Dishes it knows:")
-    st.write(", ".join(ckpt["classes"]))
+    st.write(", ".join(pretty(c) for c in ckpt["classes"]))
 
 uploaded = st.file_uploader("Photo of a dish", type=["jpg", "jpeg", "png", "webp", "bmp"])
 # camera is opt-in so the browser does not ask for camera permission on every page load
@@ -95,12 +105,12 @@ if source is not None:
     col1.image(img, width="stretch")
     with col2:
         if best_p >= CONFIDENCE_THRESHOLD:
-            st.success(f"### {best_name.capitalize()}")
+            st.success(f"### {pretty(best_name)}")
             st.metric("Confidence", f"{best_p:.0%}")
             st.write(DISH_INFO.get(best_name, ""))
         else:
-            st.warning(f"### Not sure 🤔\nBest guess: **{best_name}** ({best_p:.0%}). "
+            st.warning(f"### Not sure 🤔\nBest guess: **{pretty(best_name)}** ({best_p:.0%}). "
                        "This may not be one of the dishes PlovLens knows, or the photo is unclear.")
         st.write("**Top predictions**")
         for i, p in zip(top.indices.tolist(), top.values.tolist()):
-            st.progress(float(p), text=f"{classes[i]} - {p:.0%}")
+            st.progress(float(p), text=f"{pretty(classes[i])} - {p:.0%}")

@@ -7,8 +7,10 @@ that exact plate). So all photos of one plate go to the same split.
 Plate id comes from the file name:  <dish>_<member>_p<plate>_<n>.jpg
     e.g. plov_m2_p03_01.jpg  ->  plate id "plov_m2_p03"
 Files that do not follow the pattern are treated as their own plate (warning).
-Web images (member = "web", e.g. samsa_web_p01_01.jpg) are never put in test,
-so the test set contains only our own photos.
+Web images (member = "web", e.g. samsa_web_p01_01.jpg) are not put in test,
+so the test set contains only our own photos. Pass --web-test to allow them
+(needed when the dataset is mostly web images). For web images the "plate" is
+the photographer, so one author's photos never sit in both train and test.
 
 Data versions: the FIRST run creates the test set. Later runs (e.g. after more
 photos were collected) keep every existing assignment and put new plates into
@@ -28,7 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C
 
-PATTERN = re.compile(r"^(?P<dish>[a-z]+)_(?P<member>[a-z0-9]+)_(?P<plate>p\d+)_\d+$", re.IGNORECASE)
+PATTERN = re.compile(r"^(?P<dish>[a-z_]+?)_(?P<member>[a-z0-9]+)_(?P<plate>p\d+)_\d+$", re.IGNORECASE)
 FIELDS = ["file", "class", "plate", "split", "version"]
 
 
@@ -42,6 +44,8 @@ def plate_of(stem: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="v1", help="tag for images added in this run (v1, v2, ...)")
+    ap.add_argument("--web-test", action="store_true",
+                    help="allow web images in the test set (needed while there are no own photos yet)")
     args = ap.parse_args()
     rng = random.Random(C.SEED)
 
@@ -64,7 +68,7 @@ def main():
             plate, ok, is_web = plate_of(p.stem)
             if not ok:
                 bad_names.append(rel)
-            if is_web:
+            if is_web and not args.web_test:
                 web_plates.add(plate)
             row = {"file": rel, "class": dish, "plate": plate, "split": "", "version": args.version}
             if plate in plate_split:             # plate already assigned earlier

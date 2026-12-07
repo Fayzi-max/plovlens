@@ -1,0 +1,86 @@
+[
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_95244106",
+  "title": "File:Qozon kabob (Uzbek national cuisine).jpg",
+  "tags": "Meat-based food|Kebabs|Cuisine of Uzbekistan|Kazan kebab|Self-published work",
+  "creator": "Shuhrataxmedov",
+  "license": "CC BY-SA 3.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Qozon_kabob_(Uzbek_national_cuisine).jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Qozon_kabob_%28Uzbek_national_cuisine%29.jpg/960px-Qozon_kabob_%28Uzbek_national_cuisine%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 4032,
+  "query": "kazan kabob"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_7ade9d63-20aa-4d73-924a-2168153e7f22",
+  "title": "Qozon kabob (Uzbek national cuisine)",
+  "tags": "",
+  "creator": "Shuhrataxmedov",
+  "license": "CC BY-SA 3.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=95244106",
+  "download_url": "https://api.openverse.org/v1/images/7ade9d63-20aa-4d73-924a-2168153e7f22/thumb/",
+  "width": 4032,
+  "query": "qozon kabob"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_186689165",
+  "title": "File:Kazan-kebab in Drohobych, Ukraine 01.jpg",
+  "tags": "Islam in Ukraine|Kazan kebab|Self-published work|Images from Wiki Loves Folklore 2026|Images from Wiki Loves Folklore 2026 in Ukraine|Images from Wiki Loves Folklore 2026 to check|Uploaded via Campaign:wlf 2026",
+  "creator": "MarianaSenkiv",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Kazan-kebab_in_Drohobych,_Ukraine_01.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Kazan-kebab_in_Drohobych%2C_Ukraine_01.jpg/960px-Kazan-kebab_in_Drohobych%2C_Ukraine_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 3204,
+  "query": "qozon kabob"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_186689167",
+  "title": "File:Kazan-kebab in Drohobych, Ukraine 02.jpg",
+  "tags": "Islam in Ukraine|Kazan kebab|Self-published work|Images from Wiki Loves Folklore 2026|Images from Wiki Loves Folklore 2026 in Ukraine|Images from Wiki Loves Folklore 2026 to check|Uploaded via Campaign:wlf 2026",
+  "creator": "MarianaSenkiv",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Kazan-kebab_in_Drohobych,_Ukraine_02.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Kazan-kebab_in_Drohobych%2C_Ukraine_02.jpg/960px-Kazan-kebab_in_Drohobych%2C_Ukraine_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 2628,
+  "query": "qozon kabob"
+ },
+ {
+  "source": "openverse/flickr",
+  "id": "ov_bac5dfb4-af6c-4667-904a-2cef107ce8a4",
+  "title": "Au restaurant à Boukhara, Kazan kebab, agneau confit, Boukhara, Ouzbékistan.",
+  "tags": "agneau boukhara ouzbékistan",
+  "creator": "byb64",
+  "license": "CC BY-NC-SA 2.0",
+  "page_url": "https://www.flickr.com/photos/50879678@N03/52808502227",
+  "download_url": "https://api.openverse.org/v1/images/bac5dfb4-af6c-4667-904a-2cef107ce8a4/thumb/",
+  "width": 1024,
+  "query": "kazan kebab"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_0772b5c6-8d1a-4a88-a470-0de2319ea45d",
+  "title": "Kazan-kebab in Drohobych, Ukraine 02",
+  "tags": "",
+  "creator": "MarianaSenkiv",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=186689167",
+  "download_url": "https://api.openverse.org/v1/images/0772b5c6-8d1a-4a88-a470-0de2319ea45d/thumb/",
+  "width": 2628,
+  "query": "kazan kebab"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_fcb9601d-f5f7-4f6c-81cb-336d6a95d604",
+  "title": "Kazan-kebab in Drohobych, Ukraine 01",
+  "tags": "",
+  "creator": "MarianaSenkiv",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=186689165",
+  "download_url": "https://api.openverse.org/v1/images/fcb9601d-f5f7-4f6c-81cb-336d6a95d604/thumb/",
+  "width": 3204,
+  "query": "kazan kebab"
+ }
+]

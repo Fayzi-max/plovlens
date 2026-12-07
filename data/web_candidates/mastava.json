@@ -1,0 +1,26 @@
+[
+ {
+  "source": "openverse/flickr",
+  "id": "ov_eab637bb-1b06-48ae-9de3-1ea55ed086cf",
+  "title": "Mastava, kéfir, non et thé vert, restaurant Old Bukhara, Boukhara, Ouzbékistan.",
+  "tags": "boukhara kéfir mastava non ouzbékistan thévert",
+  "creator": "byb64",
+  "license": "CC BY-NC-SA 2.0",
+  "page_url": "https://www.flickr.com/photos/50879678@N03/52809274404",
+  "download_url": "https://api.openverse.org/v1/images/eab637bb-1b06-48ae-9de3-1ea55ed086cf/thumb/",
+  "width": 1024,
+  "query": "mastava"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_157151178",
+  "title": "File:Mastava.jpg",
+  "tags": "Cuisine of Uzbekistan|Self-published work|Files with coordinates missing SDC location of creation|Photos by Jamshid Nurkulov",
+  "creator": "Jamshid Nurkulov",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Mastava.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mastava.jpg/960px-Mastava.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 4032,
+  "query": "mastava"
+ }
+]

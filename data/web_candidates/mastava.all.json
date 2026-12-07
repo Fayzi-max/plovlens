@@ -1,0 +1,62 @@
+[
+ {
+  "source": "openverse/flickr",
+  "id": "ov_eab637bb-1b06-48ae-9de3-1ea55ed086cf",
+  "title": "Mastava, kéfir, non et thé vert, restaurant Old Bukhara, Boukhara, Ouzbékistan.",
+  "tags": "boukhara kéfir mastava non ouzbékistan thévert",
+  "creator": "byb64",
+  "license": "CC BY-NC-SA 2.0",
+  "page_url": "https://www.flickr.com/photos/50879678@N03/52809274404",
+  "download_url": "https://api.openverse.org/v1/images/eab637bb-1b06-48ae-9de3-1ea55ed086cf/thumb/",
+  "width": 1024,
+  "query": "mastava"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_4178292b-5d08-4755-9b60-d8b54f6ed830",
+  "title": "Mastava",
+  "tags": "",
+  "creator": "Jamshid Nurkulov",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=157151178",
+  "download_url": "https://api.openverse.org/v1/images/4178292b-5d08-4755-9b60-d8b54f6ed830/thumb/",
+  "width": 4032,
+  "query": "mastava"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_5e06fa76-1106-47aa-8604-2ccb5a483f5b",
+  "title": "Суп Мастава",
+  "tags": "",
+  "creator": "Olexdj",
+  "license": "CC CC0 1.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=154852340",
+  "download_url": "https://api.openverse.org/v1/images/5e06fa76-1106-47aa-8604-2ccb5a483f5b/thumb/",
+  "width": 4080,
+  "query": "mastava"
+ },
+ {
+  "source": "openverse/flickr",
+  "id": "ov_d76afea8-7fd0-4e4e-915f-3c022b37733b",
+  "title": "IMG_3895.JPG",
+  "tags": "kyrgyzstan menu osh",
+  "creator": "shok",
+  "license": "CC BY-NC-ND 2.0",
+  "page_url": "https://www.flickr.com/photos/7669837@N08/1799511352",
+  "download_url": "https://api.openverse.org/v1/images/d76afea8-7fd0-4e4e-915f-3c022b37733b/thumb/",
+  "width": 1024,
+  "query": "mastava"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_157151178",
+  "title": "File:Mastava.jpg",
+  "tags": "Cuisine of Uzbekistan|Self-published work|Files with coordinates missing SDC location of creation|Photos by Jamshid Nurkulov",
+  "creator": "Jamshid Nurkulov",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Mastava.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mastava.jpg/960px-Mastava.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 4032,
+  "query": "mastava"
+ }
+]

@@ -66,7 +66,14 @@ app/app.py              Streamlit web app (loads the saved model)
 
 ## Method
 
-- **Data:** about 10 Uzbek dishes, photographed by the team. File names record the plate,
+- **Data (current v1):** 6 dishes (plov, samsa, lagman, manti, shashlik, non) and 226 openly licensed
+  (Creative Commons / public domain) images from Openverse and Wikimedia Commons, collected with
+  `tools/fetch_web_images.py`. A text filter (`tools/filter_candidates.py`) and a manual check of
+  every image on contact sheets (`tools/contact_sheet.py`) removed wrong results such as ploughs,
+  bands named "Samsa", praying mantises and Turkish-style manti. About 75% of the downloads were
+  removed; see `data/removed_by_review.csv`. Author, licence and source page of every image are in
+  `data/web_sources.csv`. Photos taken by the team are added as data v2.
+- **Plates:** for team photos, File names record the plate,
   so all photos of one plate land in the same split. Without this, near-identical photos of
   one plate could appear in both train and test and inflate accuracy.
 - **Cleaning:** corrupted files, images under 100 px, blurry images (low variance of the
@@ -93,7 +100,7 @@ _Paste the output of `python src/results_table.py` here._
 | Dataset (photos + labels) | PyTorch / torchvision (layers, optimizer, image transforms) |
 | Cleaning pipeline (blur check, dHash duplicate detection, resizing) | Pillow, NumPy, Matplotlib |
 | Plate-level split with a fixed test set | Streamlit (web UI framework) |
-| CNN architectures and training loop | _List any web images here (see data/SOURCES.md)_ |
+| CNN architectures and training loop | 226 CC-licensed web images (Openverse, Wikimedia Commons): see `data/web_sources.csv` |
 | Metrics (accuracy, F1, confusion matrix) | _List AI assistants or other tools used_ |
 | Web app | |
 

@@ -20,11 +20,7 @@ CLASSES = [
     "lagman",
     "manti",
     "shashlik",
-    "chuchvara",
-    "dimlama",
-    "shurpa",
     "non",
-    "achichuk",
 ]
 
 IMG_SIZE = 128          # images are resized to IMG_SIZE x IMG_SIZE before training

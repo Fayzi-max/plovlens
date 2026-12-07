@@ -1,0 +1,98 @@
+[
+ {
+  "source": "openverse/flickr",
+  "id": "ov_40e13ae5-14ad-40ad-82e7-5bad2f039905",
+  "title": "Dimlama",
+  "tags": "dimlama beef delicious dish epicure food hot lunch meat onion plate pork potato vegetable",
+  "creator": "mismailovs",
+  "license": "CC BY 2.0",
+  "page_url": "https://www.flickr.com/photos/8657477@N07/16425713838",
+  "download_url": "https://api.openverse.org/v1/images/40e13ae5-14ad-40ad-82e7-5bad2f039905/thumb/",
+  "width": 960,
+  "query": "dimlama"
+ },
+ {
+  "source": "openverse/flickr",
+  "id": "ov_f5ad7951-75f1-4c0c-bd75-cda6c380ab1b",
+  "title": "Dimlama",
+  "tags": "food meals beef chicken cooking cuisine delicious dinner dish food lunch meal meat onion pepper plate pork rice vegetable",
+  "creator": "mismailovs",
+  "license": "CC BY 2.0",
+  "page_url": "https://www.flickr.com/photos/8657477@N07/3705612088",
+  "download_url": "https://api.openverse.org/v1/images/f5ad7951-75f1-4c0c-bd75-cda6c380ab1b/thumb/",
+  "width": 1024,
+  "query": "dimlama"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_a8d66880-26c6-4d97-a735-bb35c2be794e",
+  "title": "Dimlama (3705612088)",
+  "tags": "",
+  "creator": "mismailovs from West Lafayette, US",
+  "license": "CC BY 2.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=38515610",
+  "download_url": "https://api.openverse.org/v1/images/a8d66880-26c6-4d97-a735-bb35c2be794e/thumb/",
+  "width": 3114,
+  "query": "dimlama"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_1914a2d8-0d9b-43f8-a1fa-b399fd86415d",
+  "title": "Dimlama",
+  "tags": "",
+  "creator": "Shahriyor06",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=146865664",
+  "download_url": "https://api.openverse.org/v1/images/1914a2d8-0d9b-43f8-a1fa-b399fd86415d/thumb/",
+  "width": 3024,
+  "query": "dimlama"
+ },
+ {
+  "source": "openverse/wikimedia",
+  "id": "ov_c399e6ac-1b62-4300-8e22-442fdcc56e84",
+  "title": "File:Dimlama (16425713838).jpg",
+  "tags": "",
+  "creator": "mismailovs from West Lafayette, US",
+  "license": "CC BY 2.0",
+  "page_url": "https://commons.wikimedia.org/w/index.php?curid=38534008",
+  "download_url": "https://api.openverse.org/v1/images/c399e6ac-1b62-4300-8e22-442fdcc56e84/thumb/",
+  "width": 960,
+  "query": "dimlama"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_146865664",
+  "title": "File:Dimlama.jpg",
+  "tags": "Self-published work|Images from Wiki Loves Folklore 2024|Files with coordinates missing SDC location of creation|Food in Samarkand|Images from Wiki Loves Folklore 2024 in Uzbekistan|Images from Wiki Loves Folklore 2024 to check|Uploaded via Campaign:wlf 2024",
+  "creator": "Shahriyor06",
+  "license": "CC BY-SA 4.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Dimlama.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Dimlama.jpg/960px-Dimlama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 3024,
+  "query": "dimlama"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_38534008",
+  "title": "File:Dimlama (16425713838).jpg",
+  "tags": "Dimlama|Flickr images reviewed by FlickreviewR",
+  "creator": "mismailovs from West Lafayette, US",
+  "license": "CC BY 2.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Dimlama_(16425713838).jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Dimlama_%2816425713838%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 960,
+  "query": "dimlama"
+ },
+ {
+  "source": "wikimedia_commons",
+  "id": "wc_38515610",
+  "title": "File:Dimlama (3705612088).jpg",
+  "tags": "Dimlama|Taken with Canon EOS 300D|Flickr images reviewed by FlickreviewR",
+  "creator": "mismailovs from West Lafayette, US",
+  "license": "CC BY 2.0",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Dimlama_(3705612088).jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Dimlama_%283705612088%29.jpg/960px-Dimlama_%283705612088%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 3114,
+  "query": "dimlama"
+ }
+]

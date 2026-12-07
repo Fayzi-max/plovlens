@@ -4,3 +4,5 @@ id,time,approach,what_changed,data_version,n_train,augmentation,epochs,lr,params
 3,2026-12-07 16:59,Model A: simple CNN (own),Model A + augmentation,v1,1063,yes,22/25,0.001,94538,0.5076,0.467,0.4733,620,simple_aug_v1_lr0.001.pt
 4,2026-12-07 20:01,Model B: deeper CNN (own),"Model B, no augmentation",v1,1063,no,23/25,0.001,1175786,0.6958,0.696,0.6975,10910,deep_noaug_v1_lr0.001.pt
 5,2026-12-07 21:51,Model B: deeper CNN (own),Model B + augmentation,v1,1063,yes,22/25,0.001,1175786,0.6672,0.6432,0.6538,6535,deep_aug_v1_lr0.001.pt
+6,2026-12-07 23:11,Model B: deeper CNN (own),"Model B, no aug, more data (v2)",v2,2084,no,25/25,0.001,1175786,0.8236,0.7445,0.7479,4744,deep_noaug_v2_lr0.001.pt
+7,2026-12-08 00:50,Model B: deeper CNN (own),"Model B + aug, more data (v2), 40 epochs",v2,2084,yes,40/40,0.001,1175786,0.8638,0.7577,0.7601,5871,deep_aug_v2_lr0.001.pt

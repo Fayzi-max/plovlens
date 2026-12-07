@@ -103,7 +103,36 @@ app/app.py              Streamlit web app (loads the saved model)
 
 ## Results
 
-_Paste the output of `python src/results_table.py` here._
+All experiments are scored on the same fixed test set (227 images, 10 dishes, never used for
+training or model selection). Chance level is 10%.
+
+| # | Approach | What changed | Data | Aug | Test accuracy | Test macro F1 | Selected |
+|---|---|---|---|---|---|---|---|
+| 1 | Baseline (most frequent class) | always predicts 'plov' | v1 (n=1063) | - | 0.141 | 0.025 |  |
+| 2 | Model A: simple CNN (own) | Model A, no augmentation | v1 (n=1063) | no | 0.427 | 0.426 |  |
+| 3 | Model A: simple CNN (own) | Model A + augmentation | v1 (n=1063) | yes | 0.467 | 0.473 |  |
+| 4 | Model B: deeper CNN (own) | Model B, no augmentation | v1 (n=1063) | no | 0.696 | 0.698 |  |
+| 5 | Model B: deeper CNN (own) | Model B + augmentation | v1 (n=1063) | yes | 0.643 | 0.654 |  |
+| 6 | Model B: deeper CNN (own) | Model B, no aug, more data (v2) | v2 (n=2084) | no | 0.745 | 0.748 |  |
+| 7 | Model B: deeper CNN (own) | Model B + aug, more data (v2), 40 epochs | v2 (n=2084) | yes | 0.758 | 0.760 | ✔ |
+
+Best: experiment #7 -> models/deep_aug_v2_lr0.001.pt
+
+The final model (`models/best.pt`) is experiment #7. We chose it by **validation** macro F1
+(0.86, the highest of all runs), not by test score.
+
+What the experiments show:
+- **Model B beats Model A** by about 25 points (0.70 vs 0.47 F1 on v1): depth and batch norm help.
+- **More data helps most:** doubling the training set (v1 -> v2) raised Model B from 0.70 to 0.75 F1.
+- **Augmentation needs time:** with 25 epochs it hurt (0.65 vs 0.70); trained 40 epochs on v2 it gave
+  the best model (0.76).
+- **Hardest pairs** (see `results/cm_deep_aug_v2_lr0.001.png`): manti vs chuchvara (both dumplings),
+  non vs samsa (both baked dough). Easiest: achichuk (0.97 F1) and lagman (0.93).
+
+Per-class test F1 of the final model: plov 0.81, samsa 0.68, lagman 0.93, manti 0.70,
+shashlik 0.72, non 0.60, norin 0.77, shurpa 0.82, chuchvara 0.59, achichuk 0.97.
+
+Earlier 6-dish results with web images only (34% accuracy) are kept in `results/archive_6dish_web/`.
 
 ## Built by us vs. reused
 

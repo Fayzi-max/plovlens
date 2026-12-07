@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Full-resolution phone photos are too big for GitHub: keep them in the team's shared drive.
+# The cleaned 160x160 copies in data/processed/ are small and ARE committed.
+data/raw/**/*
+!data/raw/**/
+!data/raw/**/.gitkeep
+
+# Only the chosen final model is committed (the app needs it).
+models/*.pt
+!models/best.pt
+
+# Local Claude Code settings
+.claude/

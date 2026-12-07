@@ -103,7 +103,7 @@ _Paste the output of `python src/results_table.py` here._
 |---|---|---|
 | Member 1 | U2310134 | Coordination, GitHub repo, timeline, data collection |
 | Member 2 | U2310133 | Data collection and labelling |
-| Member 3 | U231056 | Cleaning/preprocessing pipeline and augmentation |
+| Member 3 | U2310156 | Cleaning/preprocessing pipeline and augmentation |
 | Member 4 | U2310128 | Model A (simple CNN) and baseline |
 | Member 5 | U2310160 | Model B (deeper CNN), hyperparameter experiments |
 | Member 6 | U2310141 | Web UI, README, report |

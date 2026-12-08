@@ -17,6 +17,9 @@ streamlit run app/app.py
 A browser tab opens. Upload a photo of a dish and you get its name, the confidence and the top 3
 guesses. The app loads the saved model `models/best.pt` and does no training.
 
+Demo photos with their expected results are in `demo/`, and the step-by-step demo script is in
+[DEMO.md](DEMO.md).
+
 ## Full pipeline
 
 ```bash

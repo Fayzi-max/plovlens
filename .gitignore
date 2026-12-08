@@ -19,3 +19,4 @@ models/*.pt
 .claude/
 data/raw_unused/
 models/archive_*/
+app/static/

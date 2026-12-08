@@ -1,6 +1,7 @@
 """PlovLens web app: upload a photo of an Uzbek dish, get its name + confidence.
 
 The trained model is LOADED from models/*.pt - nothing is trained here.
+Colours and fonts come from .streamlit/config.toml (same palette as the slides).
 
 Run:  streamlit run app/app.py
 """
@@ -17,6 +18,7 @@ from dataset import preprocess_pil  # noqa: E402  (same preprocessing as trainin
 from models import build_model      # noqa: E402
 
 MODELS_DIR = ROOT / "models"
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 CONFIDENCE_THRESHOLD = 0.50   # below this we say "not sure" instead of guessing
 
 DISH_INFO = {
@@ -38,11 +40,12 @@ DISH_INFO = {
     "mastava": "Rice soup with meat and vegetables, often served with sour cream.",
 }
 
+
 def pretty(name: str) -> str:
     return name.replace("_", " ").title()
 
 
-st.set_page_config(page_title="PlovLens", page_icon="🍚", layout="centered")
+st.set_page_config(page_title="PlovLens - Uzbek food recognition", page_icon="🍚", layout="centered")
 
 
 @st.cache_resource
@@ -63,54 +66,90 @@ def available_models():
     return files
 
 
-st.title("🍚 PlovLens")
-st.caption("Uzbek food recognition - a CNN trained from scratch (no pretrained weights) on 10 Uzbek dishes.")
+# ---------- header ----------
+st.title("PlovLens", icon="🍚")
+st.markdown("#### Snap a dish, get its name.")
+with st.container(horizontal=True, gap="small"):
+    st.badge("10 Uzbek dishes", icon=":material/restaurant:", color="orange")
+    st.badge("CNN trained from scratch", icon=":material/neurology:", color="blue")
+    st.badge("No pretrained weights", icon=":material/verified:", color="green")
 
 models = available_models()
 if not models:
     st.error("No trained model found in `models/`. Train one first: `python src/train.py --model deep`")
     st.stop()
 
+# ---------- sidebar: model + how it works ----------
 with st.sidebar:
-    choice = st.selectbox("Model", models, format_func=lambda p: p.name)
+    st.subheader("Model", icon=":material/memory:")
+    choice = st.selectbox("Saved model", models, format_func=lambda p: p.name)
     model, ckpt = load_model(str(choice))
-    st.write(f"Architecture: **{ckpt['model']}** CNN")
-    st.write(f"Validation macro F1: **{ckpt.get('val_macro_f1', 0):.2f}**")
-    st.write("Dishes it knows:")
-    st.write(", ".join(pretty(c) for c in ckpt["classes"]))
+    n_params = sum(p.numel() for p in model.parameters())
+    with st.container(horizontal=True):
+        st.metric("Validation F1", f"{ckpt.get('val_macro_f1', 0):.2f}", border=True)
+        st.metric("Parameters", f"{n_params / 1e6:.2f}M" if n_params >= 1e6 else f"{n_params / 1e3:.0f}K",
+                  border=True)
+    st.caption(f"Architecture: **{ckpt['model']}** CNN · input {ckpt['img_size']} px")
 
-uploaded = st.file_uploader("Photo of a dish", type=["jpg", "jpeg", "png", "webp", "bmp"])
-# camera is opt-in so the browser does not ask for camera permission on every page load
-snapped = st.camera_input("Take a photo") if st.toggle("Use camera instead") else None
+    st.subheader("How it works", icon=":material/route:")
+    st.markdown(
+        "1. Your photo is centre-cropped and resized to 128 px\n"
+        "2. Our CNN scores it against the 10 dishes\n"
+        f"3. Below {CONFIDENCE_THRESHOLD:.0%} confidence it says *not sure* instead of guessing"
+    )
+    st.space("medium")
+    st.caption("Team Gradient Descenders · IUT AI course, Fall 2026")
+
+# ---------- input ----------
+with st.container(border=True):
+    st.subheader("Upload a photo", icon=":material/add_a_photo:")
+    uploaded = st.file_uploader("Photo of a dish", type=["jpg", "jpeg", "png", "webp", "bmp"],
+                                label_visibility="collapsed")
+    # camera is opt-in so the browser does not ask for camera permission on every page load
+    snapped = st.camera_input("Take a photo") if st.toggle("Use camera instead") else None
 source = snapped or uploaded
 
-if source is not None:
-    try:
-        img = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
-    except (UnidentifiedImageError, OSError):
-        st.error("This file could not be read as an image. Please upload a JPG or PNG photo.")
-        st.stop()
-    if min(img.size) < 32:
-        st.error("This image is too small to recognise. Please use a larger photo.")
-        st.stop()
+# ---------- empty state: the dishes it knows ----------
+if source is None:
+    st.subheader("Dishes PlovLens knows", icon=":material/menu_book:")
+    with st.grid(5, min_column_width=100, gap="small"):
+        for dish in ckpt["classes"]:
+            thumb = ASSETS_DIR / f"{dish}.jpg"
+            if thumb.exists():
+                st.image(str(thumb), caption=pretty(dish), width="stretch", alt=f"Example photo of {pretty(dish)}")
+            else:
+                st.markdown(f"**{pretty(dish)}**")
+    st.stop()
 
-    with torch.no_grad():
-        x = preprocess_pil(img, ckpt["mean"], ckpt["std"], ckpt["img_size"])
-        probs = torch.softmax(model(x), dim=1)[0]
-    top = torch.topk(probs, k=min(3, len(probs)))
-    classes = ckpt["classes"]
-    best_name, best_p = classes[top.indices[0]], float(top.values[0])
+# ---------- prediction ----------
+try:
+    img = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
+except (UnidentifiedImageError, OSError):
+    st.error("This file could not be read as an image. Please upload a JPG or PNG photo.")
+    st.stop()
+if min(img.size) < 32:
+    st.error("This image is too small to recognise. Please use a larger photo.")
+    st.stop()
 
-    col1, col2 = st.columns([1, 1])
-    col1.image(img, width="stretch")
-    with col2:
-        if best_p >= CONFIDENCE_THRESHOLD:
-            st.success(f"### {pretty(best_name)}")
-            st.metric("Confidence", f"{best_p:.0%}")
-            st.write(DISH_INFO.get(best_name, ""))
-        else:
-            st.warning(f"### Not sure 🤔\nBest guess: **{pretty(best_name)}** ({best_p:.0%}). "
-                       "This may not be one of the dishes PlovLens knows, or the photo is unclear.")
-        st.write("**Top predictions**")
-        for i, p in zip(top.indices.tolist(), top.values.tolist()):
-            st.progress(float(p), text=f"{pretty(classes[i])} - {p:.0%}")
+with torch.no_grad():
+    x = preprocess_pil(img, ckpt["mean"], ckpt["std"], ckpt["img_size"])
+    probs = torch.softmax(model(x), dim=1)[0]
+top = torch.topk(probs, k=min(3, len(probs)))
+classes = ckpt["classes"]
+best_name, best_p = classes[top.indices[0]], float(top.values[0])
+
+st.subheader("Result", icon=":material/insights:")
+col1, col2 = st.columns([1, 1], gap="medium", border=True, vertical_alignment="center")
+with col1:
+    st.image(img, width="stretch", alt="The uploaded photo")
+with col2:
+    if best_p >= CONFIDENCE_THRESHOLD:
+        st.success(DISH_INFO.get(best_name, ""), title=pretty(best_name), icon=":material/check_circle:")
+        st.metric("Confidence", f"{best_p:.0%}", border=True)
+    else:
+        st.warning(f"Best guess: **{pretty(best_name)}** ({best_p:.0%}). "
+                   "This may not be one of the dishes PlovLens knows, or the photo is unclear.",
+                   title="Not sure", icon=":material/help:")
+    st.markdown("**Top predictions**")
+    for i, p in zip(top.indices.tolist(), top.values.tolist()):
+        st.progress(float(p), text=f"{pretty(classes[i])} - {p:.0%}")

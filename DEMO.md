@@ -8,7 +8,7 @@ Photos are in [`demo/`](demo/README.md). Every result below was checked in the r
 1. `pip install -r requirements.txt` (if not done yet).
 2. Start the app: `streamlit run app/app.py`. The **first** start takes about 30 seconds while
    PyTorch loads, so start it before your talk begins and leave the tab open.
-3. Check the sidebar says **best.pt**, **deep CNN**, **Validation macro F1: 0.86**.
+3. Check the sidebar says **best.pt**, **deep CNN** and shows the **Validation F1 0.86** card.
 4. Open the `demo/` folder in File Explorer next to the browser, so you can drag photos in.
 5. Zoom the browser to about 125% (Ctrl +) so the back row can read it.
 6. Turn off notifications (Windows: Focus / Do not disturb). Plug in the charger.
@@ -18,7 +18,7 @@ Photos are in [`demo/`](demo/README.md). Every result below was checked in the r
 
 | # | Do | Say | You will see |
 |---|---|---|---|
-| 0 | Show the empty app | “This is PlovLens running locally. It only loads the saved model; nothing is trained here.” Point at the sidebar: model, F1 0.86, the 10 dishes. | Upload box, sidebar |
+| 0 | Show the empty app | “This is PlovLens running locally. It only loads the saved model; nothing is trained here.” Point at the sidebar (model, F1 0.86), then the grid of the 10 dishes it knows. | Upload card, dish grid, sidebar |
 | 1 | Drag in `1_plov.jpg` | “A plov photo from our test set: the model never saw it in training.” | **Plov, 100%** with the description and the top-3 bars |
 | 2 | Drag in `2_lagman.jpg` | “Noodles are easy for it: lagman had a 0.93 F1 on the test set.” | **Lagman, 100%** |
 | 3 | Drag in `3_manti_lookalike.jpg` | “Now the hard case from our error analysis: manti and chuchvara are both dumplings.” Point at the bars. | **Manti, 64%**, with Chuchvara 36% second |

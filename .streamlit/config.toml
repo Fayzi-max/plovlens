@@ -1,0 +1,43 @@
+# PlovLens theme: same palette and fonts as the presentation slides
+# (ink blue, cream paper, saffron accent; Rubik headings, Nunito Sans body).
+# One locked light look, so the projector always shows the same thing.
+
+[theme]
+base = "light"
+font = "'Nunito Sans':https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+headingFont = "Rubik:https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&display=swap"
+headingFontSizes = ["44px", "26px", "20px", "16px", "14px", "12px"]
+headingFontWeights = [800, 700, 600, 600, 600, 600]
+metricValueFontSize = "2.4rem"
+metricValueFontWeight = 800
+baseRadius = "large"
+buttonRadius = "full"
+showSidebarBorder = false
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+primaryColor = "#A9520F"
+linkColor = "#A9520F"
+backgroundColor = "#FBF7EF"
+secondaryBackgroundColor = "#F1E8D8"
+textColor = "#142A4F"
+borderColor = "#DCCFB8"
+codeBackgroundColor = "#F1E8D8"
+codeTextColor = "#142A4F"
+blueColor = "#1E4A8C"
+greenColor = "#2F7D32"
+yellowColor = "#B7791F"
+orangeColor = "#A9520F"
+redColor = "#B91C1C"
+grayColor = "#6B7587"
+
+[theme.sidebar]
+backgroundColor = "#142A4F"
+secondaryBackgroundColor = "#1D3866"
+codeBackgroundColor = "#1D3866"
+codeTextColor = "#FBF7EF"
+textColor = "#FBF7EF"
+borderColor = "#2E4F85"
+primaryColor = "#E8892E"
+linkColor = "#F5B97A"

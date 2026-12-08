@@ -1,0 +1,56 @@
+deep_aug_v2_clean: 1,175,786 parameters | train 2078 | val 405 | test 224 | device cpu
+epoch   1  loss 1.846  train acc 0.322  val acc 0.348  val F1 0.288
+epoch   2  loss 1.616  train acc 0.417  val acc 0.398  val F1 0.352
+epoch   3  loss 1.522  train acc 0.451  val acc 0.462  val F1 0.427
+epoch   4  loss 1.398  train acc 0.492  val acc 0.526  val F1 0.501
+epoch   5  loss 1.365  train acc 0.506  val acc 0.506  val F1 0.451
+epoch   6  loss 1.280  train acc 0.531  val acc 0.521  val F1 0.513
+epoch   7  loss 1.241  train acc 0.544  val acc 0.511  val F1 0.501
+epoch   8  loss 1.147  train acc 0.591  val acc 0.590  val F1 0.582
+epoch   9  loss 1.075  train acc 0.601  val acc 0.556  val F1 0.528
+epoch  10  loss 1.074  train acc 0.613  val acc 0.602  val F1 0.587
+epoch  11  loss 1.066  train acc 0.618  val acc 0.620  val F1 0.607
+epoch  12  loss 1.012  train acc 0.645  val acc 0.617  val F1 0.613
+epoch  13  loss 0.953  train acc 0.648  val acc 0.667  val F1 0.665
+epoch  14  loss 0.916  train acc 0.678  val acc 0.701  val F1 0.688
+epoch  15  loss 0.879  train acc 0.684  val acc 0.728  val F1 0.720
+epoch  16  loss 0.826  train acc 0.701  val acc 0.607  val F1 0.580
+epoch  17  loss 0.817  train acc 0.708  val acc 0.654  val F1 0.655
+epoch  18  loss 0.799  train acc 0.717  val acc 0.667  val F1 0.662
+epoch  19  loss 0.779  train acc 0.718  val acc 0.689  val F1 0.677
+epoch  20  loss 0.709  train acc 0.737  val acc 0.686  val F1 0.681
+epoch  21  loss 0.689  train acc 0.765  val acc 0.743  val F1 0.728
+epoch  22  loss 0.717  train acc 0.745  val acc 0.719  val F1 0.709
+epoch  23  loss 0.669  train acc 0.765  val acc 0.775  val F1 0.774
+epoch  24  loss 0.635  train acc 0.771  val acc 0.770  val F1 0.756
+epoch  25  loss 0.627  train acc 0.773  val acc 0.748  val F1 0.745
+epoch  26  loss 0.631  train acc 0.779  val acc 0.773  val F1 0.772
+epoch  27  loss 0.574  train acc 0.800  val acc 0.780  val F1 0.779
+epoch  28  loss 0.555  train acc 0.801  val acc 0.802  val F1 0.797
+epoch  29  loss 0.538  train acc 0.809  val acc 0.810  val F1 0.805
+epoch  30  loss 0.563  train acc 0.804  val acc 0.827  val F1 0.825
+epoch  31  loss 0.510  train acc 0.821  val acc 0.842  val F1 0.839
+epoch  32  loss 0.501  train acc 0.832  val acc 0.827  val F1 0.824
+epoch  33  loss 0.482  train acc 0.835  val acc 0.815  val F1 0.806
+epoch  34  loss 0.459  train acc 0.844  val acc 0.837  val F1 0.833
+epoch  35  loss 0.470  train acc 0.843  val acc 0.835  val F1 0.832
+epoch  36  loss 0.462  train acc 0.833  val acc 0.825  val F1 0.822
+epoch  37  loss 0.437  train acc 0.843  val acc 0.837  val F1 0.834
+epoch  38  loss 0.428  train acc 0.849  val acc 0.827  val F1 0.822
+epoch  39  loss 0.443  train acc 0.846  val acc 0.830  val F1 0.826
+early stop: no val improvement for 8 epochs
+
+Best epoch 31 (val F1 0.839).  TEST: accuracy 0.746  macro F1 0.748
+Per-class test F1:
+  plov         0.75
+  samsa        0.75
+  lagman       0.83
+  manti        0.63
+  shashlik     0.68
+  non          0.68
+  norin        0.76
+  shurpa       0.80
+  chuchvara    0.67
+  achichuk     0.94
+Saved model -> C:\Users\fayzu\Desktop\AI_Team_ Project\models\deep_aug_v2_clean.pt
+Logged as experiment #8 in C:\Users\fayzu\Desktop\AI_Team_ Project\results\experiments.csv

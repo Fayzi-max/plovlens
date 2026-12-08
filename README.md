@@ -74,7 +74,7 @@ app/app.py              Streamlit web app (loads the saved model)
 
 - **Dishes:** plov, samsa, lagman, manti, shashlik, non, norin, shurpa, chuchvara, achichuk.
 - **Data sources:**
-  1. ~300 openly licensed (Creative Commons / public domain) web images from Openverse and
+  1. 290 openly licensed (Creative Commons / public domain) web images from Openverse and
      Wikimedia Commons, collected with `tools/fetch_web_images.py`. A text filter
      (`tools/filter_candidates.py`) and a manual check of every image on contact sheets
      (`tools/contact_sheet.py`) removed wrong results such as ploughs, a band named "Samsas Traum",
@@ -106,34 +106,43 @@ app/app.py              Streamlit web app (loads the saved model)
 
 ## Results
 
-All experiments are scored on the same fixed test set (227 images, 10 dishes, never used for
+All experiments are scored on the same fixed test set (224 images, 10 dishes, never used for
 training or model selection). Chance level is 10%.
 
 | # | Approach | What changed | Data | Aug | Test accuracy | Test macro F1 | Selected |
 |---|---|---|---|---|---|---|---|
-| 1 | Baseline (most frequent class) | always predicts 'plov' | v1 (n=1063) | - | 0.141 | 0.025 |  |
-| 2 | Model A: simple CNN (own) | Model A, no augmentation | v1 (n=1063) | no | 0.427 | 0.426 |  |
-| 3 | Model A: simple CNN (own) | Model A + augmentation | v1 (n=1063) | yes | 0.467 | 0.473 |  |
-| 4 | Model B: deeper CNN (own) | Model B, no augmentation | v1 (n=1063) | no | 0.696 | 0.698 |  |
+| 1 | Baseline (most frequent class) | always predicts 'plov' | v1 (n=1063) | - | 0.143 | 0.025 |  |
+| 2 | Model A: simple CNN (own) | Model A, no augmentation | v1 (n=1063) | no | 0.433 | 0.432 |  |
+| 3 | Model A: simple CNN (own) | Model A + augmentation | v1 (n=1063) | yes | 0.473 | 0.479 |  |
+| 4 | Model B: deeper CNN (own) | Model B, no augmentation | v1 (n=1063) | no | 0.705 | 0.706 |  |
 | 5 | Model B: deeper CNN (own) | Model B + augmentation | v1 (n=1063) | yes | 0.643 | 0.654 |  |
-| 6 | Model B: deeper CNN (own) | Model B, no aug, more data (v2) | v2 (n=2084) | no | 0.745 | 0.748 |  |
-| 7 | Model B: deeper CNN (own) | Model B + aug, more data (v2), 40 epochs | v2 (n=2084) | yes | 0.758 | 0.760 | ✔ |
-
-Best: experiment #7 -> models/deep_aug_v2_lr0.001.pt
+| 6 | Model B: deeper CNN (own) | Model B, no aug, more data (v2) | v2 (n=2084) | no | 0.754 | 0.757 |  |
+| 7 | Model B: deeper CNN (own) | Model B + aug, more data (v2), 40 epochs | v2 (n=2084) | yes | 0.768 | 0.768 | ✔ |
+| 8 | Model B: deeper CNN (own) | Model B + aug, v2, retrained after data audit (repeat of #7) | v2 (n=2078) | yes | 0.746 | 0.748 |  |
 
 The final model (`models/best.pt`) is experiment #7. We chose it by **validation** macro F1
 (0.86, the highest of all runs), not by test score.
 
+**Data audit (2026-12-08).** While preparing the slides we found 9 non-food web images (band
+photos, network hardware, a shop front) in the dataset: a later download batch had reused file
+names and overwritten photos that had already been reviewed. We removed them (logged in
+`data/removed_by_review.csv`), re-ran cleaning and the split (3 of them were in the test set:
+227 -> 224 images) and re-scored every saved model on the cleaned test set with
+`tools/rescore_test.py` (old scores: `results/experiments_before_audit.csv`). Run #8 retrains
+the final recipe on the cleaned training set: it scored 0.84 validation F1 and 74.6% test
+accuracy, so by our selection rule #7 stays the final model. The 2-point gap between #7 and #8
+also shows how much a single training run varies by chance.
+
 What the experiments show:
-- **Model B beats Model A** by about 25 points (0.70 vs 0.47 F1 on v1): depth and batch norm help.
-- **More data helps most:** doubling the training set (v1 -> v2) raised Model B from 0.70 to 0.75 F1.
-- **Augmentation needs time:** with 25 epochs it hurt (0.65 vs 0.70); trained 40 epochs on v2 it gave
-  the best model (0.76).
+- **Model B beats Model A** by about 23 points (0.71 vs 0.48 F1 on v1): depth and batch norm help.
+- **More data helps most:** doubling the training set (v1 -> v2) raised Model B from 0.71 to 0.76 F1.
+- **Augmentation needs time:** with 25 epochs it hurt (0.65 vs 0.71); trained 40 epochs on v2 it gave
+  the best model (0.77).
 - **Hardest pairs** (see `results/cm_deep_aug_v2_lr0.001.png`): manti vs chuchvara (both dumplings),
   non vs samsa (both baked dough). Easiest: achichuk (0.97 F1) and lagman (0.93).
 
-Per-class test F1 of the final model: plov 0.81, samsa 0.68, lagman 0.93, manti 0.70,
-shashlik 0.72, non 0.60, norin 0.77, shurpa 0.82, chuchvara 0.59, achichuk 0.97.
+Per-class test F1 of the final model: plov 0.81, samsa 0.72, lagman 0.93, manti 0.70,
+shashlik 0.74, non 0.63, norin 0.77, shurpa 0.82, chuchvara 0.59, achichuk 0.97.
 
 Earlier 6-dish results with web images only (34% accuracy) are kept in `results/archive_6dish_web/`.
 

@@ -259,7 +259,6 @@ plov/plov_web_p007_01.jpg,plov,plov_web_p007,train,v1
 plov/plov_web_p008_01.jpg,plov,plov_web_p008,val,v1
 plov/plov_web_p009_01.jpg,plov,plov_web_p009,test,v1
 plov/plov_web_p011_01.jpg,plov,plov_web_p011,train,v1
-plov/plov_web_p011_03.jpg,plov,plov_web_p011,train,v1
 plov/plov_web_p011_04.jpg,plov,plov_web_p011,train,v1
 plov/plov_web_p013_01.jpg,plov,plov_web_p013,train,v1
 plov/plov_web_p014_01.jpg,plov,plov_web_p014,train,v1
@@ -310,8 +309,6 @@ plov/plov_web_p092_01.jpg,plov,plov_web_p092,test,v1
 plov/plov_web_p093_01.jpg,plov,plov_web_p093,test,v1
 plov/plov_web_p094_02.jpg,plov,plov_web_p094,train,v1
 plov/plov_web_p095_01.jpg,plov,plov_web_p095,train,v1
-plov/plov_web_p096_01.jpg,plov,plov_web_p096,train,v1
-plov/plov_web_p097_01.jpg,plov,plov_web_p097,train,v1
 plov/plov_web_p098_01.jpg,plov,plov_web_p098,train,v1
 plov/plov_web_p098_03.jpg,plov,plov_web_p098,train,v1
 plov/plov_web_p099_01.jpg,plov,plov_web_p099,train,v1
@@ -616,12 +613,6 @@ samsa/samsa_web_p084_01.jpg,samsa,samsa_web_p084,train,v1
 samsa/samsa_web_p084_02.jpg,samsa,samsa_web_p084,train,v1
 samsa/samsa_web_p087_01.jpg,samsa,samsa_web_p087,val,v1
 samsa/samsa_web_p088_01.jpg,samsa,samsa_web_p088,train,v1
-samsa/samsa_web_p089_01.jpg,samsa,samsa_web_p089,test,v1
-samsa/samsa_web_p090_01.jpg,samsa,samsa_web_p090,train,v1
-samsa/samsa_web_p091_01.jpg,samsa,samsa_web_p091,test,v1
-samsa/samsa_web_p091_02.jpg,samsa,samsa_web_p091,test,v1
-samsa/samsa_web_p092_01.jpg,samsa,samsa_web_p092,train,v1
-samsa/samsa_web_p093_01.jpg,samsa,samsa_web_p093,train,v1
 samsa/samsa_web_p095_01.jpg,samsa,samsa_web_p095,val,v1
 samsa/samsa_web_p096_01.jpg,samsa,samsa_web_p096,train,v1
 samsa/samsa_web_p101_01.jpg,samsa,samsa_web_p101,train,v1

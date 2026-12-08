@@ -20,3 +20,4 @@ models/*.pt
 data/raw_unused/
 models/archive_*/
 app/static/
+*.mp4

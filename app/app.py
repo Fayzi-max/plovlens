@@ -41,6 +41,24 @@ DISH_INFO = {
 }
 
 
+# Typical energy per 100 g of the cooked dish (kcal), as a range. This is a lookup AFTER
+# classification, not something the CNN measures: a photo has no portion size.
+# Source: health-diet.ru calorie search (top 10 listings per dish, checked 2026-12-09).
+# Listings above 2.5x the median were dropped as per-portion values; the range is the
+# middle half (25th-75th percentile) of the rest. No reliable listing was found for norin.
+CALORIES_PER_100G = {
+    "plov": (150, 205),
+    "samsa": (265, 300),
+    "lagman": (100, 170),
+    "manti": (230, 240),
+    "shashlik": (180, 265),
+    "non": (245, 280),
+    "shurpa": (65, 110),
+    "chuchvara": (170, 255),
+    "achichuk": (45, 100),
+}
+
+
 def pretty(name: str) -> str:
     return name.replace("_", " ").title()
 
@@ -145,7 +163,14 @@ with col1:
 with col2:
     if best_p >= CONFIDENCE_THRESHOLD:
         st.success(DISH_INFO.get(best_name, ""), title=pretty(best_name), icon=":material/check_circle:")
-        st.metric("Confidence", f"{best_p:.0%}", border=True)
+        kcal = CALORIES_PER_100G.get(best_name)
+        with st.container(horizontal=True):
+            st.metric("Confidence", f"{best_p:.0%}", border=True)
+            st.metric("Calories per 100 g", f"{kcal[0]}–{kcal[1]} kcal" if kcal else "n/a", border=True,
+                      help="Typical range for this dish from published nutrition listings. "
+                           "Not measured from your photo: the real value depends on the recipe and portion.")
+        if not kcal:
+            st.caption(f"We found no reliable calorie data for {pretty(best_name).lower()}.")
     else:
         st.warning(f"Best guess: **{pretty(best_name)}** ({best_p:.0%}). "
                    "This may not be one of the dishes PlovLens knows, or the photo is unclear.",

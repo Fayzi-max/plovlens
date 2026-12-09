@@ -146,6 +146,32 @@ shashlik 0.74, non 0.63, norin 0.77, shurpa 0.82, chuchvara 0.59, achichuk 0.97.
 
 Earlier 6-dish results with web images only (34% accuracy) are kept in `results/archive_6dish_web/`.
 
+## Calorie ranges in the app
+
+When the app is confident about a dish, it also shows a typical calorie range per 100 g.
+This is a **lookup after classification**: the CNN does not measure calories, and a photo has
+no portion size. The values are in `CALORIES_PER_100G` in `app/app.py`.
+
+How we got them (2026-12-09): for each dish we took the top 10 listings in the
+[health-diet.ru](https://health-diet.ru/calorie) calorie search (recipes, cafes and shop
+products, kcal per 100 g). We dropped listings above 2.5× the median, which are per-portion
+values, then used the middle half (25th–75th percentile) of the rest as the range.
+
+| Dish | kcal per 100 g |
+|---|---|
+| Plov | 150–205 |
+| Samsa | 265–300 |
+| Lagman | 100–170 |
+| Manti | 230–240 |
+| Shashlik | 180–265 |
+| Non | 245–280 |
+| Shurpa | 65–110 |
+| Chuchvara | 170–255 |
+| Achichuk | 45–100 |
+| Norin | no reliable listing found, so the app shows "n/a" |
+
+Real values vary with the recipe (oil, fat in the meat) and with portion size.
+
 ## Built by us vs. reused
 
 | Built by the team | Reused (disclosed) |

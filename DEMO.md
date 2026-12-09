@@ -19,7 +19,8 @@ Photos are in [`demo/`](demo/README.md). Every result below was checked in the r
 | # | Do | Say | You will see |
 |---|---|---|---|
 | 0 | Show the empty app | “This is PlovLens running locally. It only loads the saved model; nothing is trained here.” Point at the sidebar (model, F1 0.86), then the grid of the 10 dishes it knows. | Upload card, dish grid, sidebar |
-| 1 | Drag in `1_plov.jpg` | “A plov photo from our test set: the model never saw it in training.” | **Plov, 100%** with the description and the top-3 bars |
+| 1 | Drag in `1_plov.jpg` | “A plov photo from our test set: the model never saw it in training.” | **Plov, 100%** with the description, **150–205 kcal per 100 g** and the top-3 bars |
+| 1b | Point at the calories card | “It also shows typical calories per 100 g. That is a lookup after the dish is recognised, not measured from the photo: a photo has no portion size.” | |
 | 2 | Drag in `2_lagman.jpg` | “Noodles are easy for it: lagman had a 0.93 F1 on the test set.” | **Lagman, 100%** |
 | 3 | Drag in `3_manti_lookalike.jpg` | “Now the hard case from our error analysis: manti and chuchvara are both dumplings.” Point at the bars. | **Manti, 64%**, with Chuchvara 36% second |
 | 4 | Drag in `4_chak_chak_unknown_dish.jpg` | “Chak-chak is Uzbek, but not one of our 10 dishes. Instead of guessing, the app admits it.” | Yellow **“Not sure”**, best guess Plov 29% |

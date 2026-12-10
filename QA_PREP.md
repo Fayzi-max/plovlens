@@ -4,6 +4,19 @@ The individual Q&A is worth 20 points. Each person should be able to explain **t
 in their own words**, and know the six numbers in the box below. Short, honest answers beat
 long ones. If you don't know, say which teammate owns it, then say what you do know.
 
+**Format:** 6-minute talk, then 4 minutes of Q&A, then the live demo for the professor. Keep each
+answer under 30 seconds. The person who presented the slide answers questions about it; nobody
+else jumps in unless asked.
+
+| Topic | Slides | Answers |
+|---|---|---|
+| Motivation, project organisation, what went wrong, the data audit (227 to 224 test images) | 1–2 | U2310134 |
+| The 10 dishes, web images, manual review, CAFD and licences, class balance | 3–5 | U2310133 |
+| Cleaning, blur check, duplicates, split by plate, leakage, augmentation, normalisation | 6–7 | U2310156 |
+| Baseline, Model A, convolution, pooling, why train from scratch | 8–9 | U2310128 |
+| Model B, batch norm, dropout, training settings, lessons, final model choice, run 8, is 77% good, error analysis, macro F1 | 10–12 | U2310160 |
+| The app, "Not sure", calories, AI tools, built vs reused, limits and next steps, the demo | 13–17 | U2310141 |
+
 > **Numbers everyone should know**
 > - 10 dishes, **2,707** images after cleaning (290 open-web photos + 2,417 from CAFD)
 > - Fixed test set: **224** images, chosen once, never used for training or model selection
@@ -44,7 +57,7 @@ kazan kabob.
 
 ---
 
-## U2310134: coordination, repo, data collection
+## U2310134: coordination, repo, data collection (presents slides 1–2)
 
 **How did you organise the work?**
 One GitHub repo with a fixed pipeline: `clean.py`, then `split.py`, then `train.py`, then the
@@ -70,7 +83,7 @@ building the slides, removed them and re-scored everything. The test set went fr
 
 ---
 
-## U2310133: data collection and labelling
+## U2310133: data collection and labelling (presents slides 3–5)
 
 **How did you check the web images?**
 By eye, using contact sheets (`tools/contact_sheet.py`). Keyword search is very noisy:
@@ -94,7 +107,7 @@ a dish with fewer images counts just as much.
 
 ---
 
-## U2310156: cleaning and augmentation
+## U2310156: cleaning and augmentation (presents slides 6–7)
 
 **What does `clean.py` do?**
 For every raw image, in order:
@@ -131,7 +144,7 @@ values.
 
 ---
 
-## U2310128: Model A and the baseline
+## U2310128: Model A and the baseline (presents slides 8–9)
 
 **What is the baseline and why have one?**
 It always predicts the most common training class (plov) and gets 14% accuracy. Any real model
@@ -160,7 +173,7 @@ network learns local patterns like edges first, then textures, then parts of dis
 
 ---
 
-## U2310160: Model B and hyperparameters
+## U2310160: Model B and hyperparameters (presents slides 10–12)
 
 **Describe Model B.**
 `DeeperCNN`, 1.18M parameters. It has four blocks, each with two 3×3 convolutions, each
@@ -197,7 +210,7 @@ is great on the big classes only.
 
 ---
 
-## U2310141: web app, README, report
+## U2310141: web app, README, report (presents slides 13–17, runs the demo)
 
 **How does the app work?**
 Streamlit, running locally (`streamlit run app/app.py`).
@@ -224,6 +237,21 @@ next steps.
 **What's in the README?**
 How to run everything, the full results table, the analysis, and a "built vs reused" section
 listing every library, dataset and tool we used, with licences.
+
+**Does the model estimate calories?**
+No. The CNN only names the dish. After that, the app looks up a typical calorie range per 100 g
+for that dish, for example 150–205 kcal for plov. A photo has no portion size, and none of our
+images has a calorie label, so the model cannot measure it.
+
+**Where do the calorie numbers come from?**
+From the health-diet.ru calorie search, checked on 9 December. For each dish we took the top 10
+listings, dropped the ones above 2.5 times the median because they were per portion, and kept the
+middle half of the rest. Norin had no reliable listing, so the app shows "n/a". The method and
+table are in the README and the report.
+
+**How would you estimate calories from the photo for real?**
+You need the portion size: a depth camera or a reference object such as a coin or a hand in the
+photo, plus training images labelled with measured calories or weights. That is future work.
 
 ---
 
